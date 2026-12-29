@@ -1,0 +1,48 @@
+# XcodeGen 工程定义：运行 `xcodegen generate` 生成 PhotoEditor.xcodeproj
+# 不要手写 .xcodeproj，改工程配置只改这个文件。
+name: PhotoEditor
+options:
+  bundleIdPrefix: com.local
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+schemes:
+  PhotoEditor:
+    build:
+      targets:
+        PhotoEditor: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+targets:
+  PhotoEditor:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: PhotoEditor
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.photoeditor
+        PRODUCT_NAME: PhotoEditor
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Info.plist 由 Xcode 自动生成（GENERATE_INFOPLIST_FILE），
+        # 需要的键通过 INFOPLIST_KEY_* 注入，不用维护单独的 plist 文件。
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "修图工具"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        # 选图用 PHPicker，不需要相册读取权限；保存到相册需要「添加」权限说明。
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "修好的图片需要保存到你的相册"
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "需要访问相册来选择和保存图片"
+        # 无签名编译，签名交给巨魔（TrollStore）在安装时处理。
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
